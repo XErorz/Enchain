@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "enchain",
-  "version": "1.0.0-fabric.3",
+  "version": "1.0.0-fabric.4",
   "name": "EnchainSMP",
   "description": "Fabric port of EnchainSMP gameplay mechanics.",
   "authors": [

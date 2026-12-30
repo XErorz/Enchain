@@ -2,7 +2,7 @@ plugins {
     id 'java'
     id 'net.minecraftforge.gradle' version '[7.0.3,8)'
 }
-version = '1.0.0-forge.3'
+version = '1.0.0-forge.4'
 group = 'me.swkgaming'
 base { archivesName = 'enchain-forge-1.21.11' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)

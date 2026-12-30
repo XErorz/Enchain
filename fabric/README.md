@@ -12,7 +12,7 @@ Efficiency and Quick Charge together give immediate full-strength melee attacks,
 
 Use an anvil to put enchantments on any item and combine matching levels. Different items may carry identical enchantments. Enchanting tables are disabled. Hold a dragon egg in the main hand and an item in the offhand, then right-click to choose an enchantment.
 
-`/roll` or `/roll 1` costs 1 XP level and gives a random level I book. `/roll 2` to `/roll 5` cost that many levels and give a book of that level. Curses are left out, and a level only rolls enchantments that normally reach it. Creative players roll free.
+`/roll` or `/roll 1` costs 1 XP level and puts a random level I enchantment on the item in your main hand. `/roll 2` to `/roll 5` cost that many levels and apply that level. Curses are left out, and a level only rolls enchantments that normally reach it. Creative players roll free.
 
 Lure on a fishing rod is a grapple hook: cast at a block, then reel in to fly there. Lure on another held item is a magnet: it draws in dropped items, and pulls players and mobs while you sneak.
 
