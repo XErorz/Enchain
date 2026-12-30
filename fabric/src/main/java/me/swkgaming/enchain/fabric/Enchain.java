@@ -23,7 +23,7 @@ public final class Enchain implements ModInitializer {
             for (var p : server.getPlayerList().getPlayers()) {
                 MultiUse.tick(p);
                 Launch.tick(p);
-                if (t % 5 == 0) Effects.tick(p);
+                Effects.tick(p);
                 MovementEffects.tick(p, t);
             }
         });

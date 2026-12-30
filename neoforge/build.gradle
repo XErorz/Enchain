@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.152'
 }
-version = '1.0.0-neoforge.4'
+version = '1.0.0-neoforge.5'
 group = 'me.swkgaming'
 base { archivesName = 'enchain-neoforge-1.21.11' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)

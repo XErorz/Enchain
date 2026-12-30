@@ -69,7 +69,11 @@ public final class Effects {
         var add = AttributeModifier.Operation.ADD_VALUE;
         var scalar = AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
         modifier(p, Attributes.MAX_HEALTH, "protection_health", protection * 2.0, add);
-        modifier(p, Attributes.ATTACK_SPEED, "attack_speed", efficiency * 0.4 + quick * 0.5, add);
+        modifier(p, Attributes.ATTACK_SPEED, "attack_speed", quick * 0.5, add);
+        // Each Efficiency level cuts the hit cooldown, on slow and fast weapons alike:
+        // I = 2/3 of normal, II = 1/2, III = 2/5, V = 2/7.
+        modifier(p, Attributes.ATTACK_SPEED, "efficiency_cooldown", efficiency * 0.5,
+            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         modifier(p, Attributes.OXYGEN_BONUS, "respiration", offSlot(p, "respiration"), add);
         modifier(p, Attributes.SUBMERGED_MINING_SPEED, "aqua_affinity", offSlot(p, "aqua_affinity") * 4.0, scalar);
         modifier(p, Attributes.WATER_MOVEMENT_EFFICIENCY, "depth_strider", offSlot(p, "depth_strider") * 0.33, add);
