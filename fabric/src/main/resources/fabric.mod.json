@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "enchain",
+  "version": "1.0.0-fabric.3",
+  "name": "EnchainSMP",
+  "description": "Fabric port of EnchainSMP gameplay mechanics.",
+  "authors": [
+    "SWKGAMING_"
+  ],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "me.swkgaming.enchain.fabric.Enchain"
+    ],
+    "client": [
+      "me.swkgaming.enchain.fabric.EnchainClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "enchain.mixins.json"
+  ]
+}

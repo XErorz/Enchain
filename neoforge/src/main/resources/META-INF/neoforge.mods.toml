@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="enchain"
+version="1.0.0-neoforge.3"
+displayName="EnchainSMP"
+authors="SWKGAMING_"
+description="NeoForge port of EnchainSMP gameplay mechanics."
+
+[[mixins]]
+config="enchain.mixins.json"
+
+[[dependencies.enchain]]
+modId="neoforge"
+type="required"
+versionRange="[21.11,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.enchain]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.11]"
+ordering="NONE"
+side="BOTH"

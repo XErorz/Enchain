@@ -1,0 +1,27 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.3,8)'
+}
+version = '1.0.0-forge.3'
+group = 'me.swkgaming'
+base { archivesName = 'enchain-forge-1.21.11' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+minecraft {
+    mappings channel: 'official', version: '1.21.11'
+    runs {
+        register('client')
+        register('server') { args '--nogui' }
+    }
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+dependencies {
+    implementation minecraft.dependency('net.minecraftforge:forge:1.21.11-61.2.6')
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
+}
+jar { manifest { attributes(['MixinConfigs': 'enchain.mixins.json']) } }

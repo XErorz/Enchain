@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "package": "me.swkgaming.enchain.forge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnvilMixin",
+    "InfinityMixin",
+    "ConsumptionMixin",
+    "CombatMixin",
+    "InstantAttackMixin",
+    "MendingMixin",
+    "WindChargeAccess",
+    "ProjectileMixin",
+    "LoyaltyMixin",
+    "SwingMixin",
+    "ProjectileWeaponAccess",
+    "ProjectileWeaponMixin",
+    "DensityMixin",
+    "DensityFallResetMixin",
+    "FishingHookMixin",
+    "ThrowableWeaponMixin",
+    "ThrowableMultishotMixin",
+    "BindingPlayerMixin",
+    "BindingMenuMixin",
+    "DeathDropMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+
+
+
+
