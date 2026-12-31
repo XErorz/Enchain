@@ -7,10 +7,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import java.util.List;
 
 // /roll [level]: costs that many XP levels and puts a random enchantment of that level on the held item.
@@ -23,6 +25,15 @@ public final class Roll {
             .then(Commands.argument("level", IntegerArgumentType.integer(1, MAX))
                 .executes(ctx -> roll(ctx.getSource().getPlayerOrException(),
                     IntegerArgumentType.getInteger(ctx, "level")))));
+    }
+
+    private static boolean isWeapon(ItemStack item) {
+        return item.is(ItemTags.SWORDS) || item.is(ItemTags.AXES) || item.is(ItemTags.SPEARS)
+            || item.is(Items.MACE) || item.is(Items.TRIDENT) || item.is(Items.BOW) || item.is(Items.CROSSBOW);
+    }
+    private static boolean isProtection(Holder<Enchantment> e) {
+        return e.is(Enchantments.PROTECTION) || e.is(Enchantments.FIRE_PROTECTION)
+            || e.is(Enchantments.BLAST_PROTECTION) || e.is(Enchantments.PROJECTILE_PROTECTION);
     }
 
     private static int roll(ServerPlayer p, int level) {
@@ -45,7 +56,14 @@ public final class Roll {
             p.sendSystemMessage(Component.literal("That item already has every level " + level + " enchantment."));
             return 0;
         }
-        var enchant = pool.get(p.getRandom().nextInt(pool.size()));
+        // On weapons, each protection enchant is 5 times less likely than any other.
+        boolean weapon = isWeapon(item);
+        var weighted = new java.util.ArrayList<Holder<Enchantment>>();
+        for (var e : pool) {
+            int weight = weapon && isProtection(e) ? 1 : 5;
+            for (int i = 0; i < weight; i++) weighted.add(e);
+        }
+        var enchant = weighted.get(p.getRandom().nextInt(weighted.size()));
         // A single plain book turns into an enchanted book, the same as in the anvil.
         if (item.is(Items.BOOK) && item.getCount() == 1) {
             item = new ItemStack(Items.ENCHANTED_BOOK);

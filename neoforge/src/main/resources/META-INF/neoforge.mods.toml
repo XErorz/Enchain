@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="enchain"
-version="1.0.0-neoforge.5"
+version="1.0.0-neoforge.6"
 displayName="EnchainSMP"
 authors="SWKGAMING_"
 description="NeoForge port of EnchainSMP gameplay mechanics."

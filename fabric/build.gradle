@@ -1,6 +1,6 @@
 plugins { id 'fabric-loom' version '1.14.10' }
 group = 'me.swkgaming'
-version = '1.0.0-fabric.5'
+version = '1.0.0-fabric.6'
 repositories { mavenCentral() }
 dependencies {
  minecraft 'com.mojang:minecraft:1.21.11'
