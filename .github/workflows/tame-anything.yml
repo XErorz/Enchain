@@ -15,19 +15,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14'
+          gradle-version: '9.2.0'
+      - name: Verify Gradle version
+        run: gradle --version
       - name: Compile mod
         working-directory: Tame-Anything
-        run: gradle build --no-daemon
+        run: gradle build --no-daemon --stacktrace
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
