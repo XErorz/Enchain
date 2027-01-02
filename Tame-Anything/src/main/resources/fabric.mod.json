@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "tame_anything",
+  "version": "${version}",
+  "name": "Tame Anything",
+  "description": "An experimental taming-focused mod for Minecraft Java Edition 1.21.11.",
+  "authors": ["XErorz"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.xerorz.tameanything.TameAnything"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
